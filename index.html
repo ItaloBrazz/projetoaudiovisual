@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Áudio Digital para Sistemas Multimídia</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#17243a;--mut:#647187;--ac:#153b68;--ac2:#c51f3a;--ok:#168253;--bad:#c93b4d;--bd:#dfe5ee;--sh:0 12px 34px rgba(22,46,78,.09)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(ellipse at 50% -20%,#e1eaf6 0,transparent 55%),var(--bg);color:var(--tx)}
+header{position:relative;overflow:hidden;background:linear-gradient(125deg,#102d50 0%,#174a79 68%,#1c5b87 100%);color:#fff;padding:30px 20px 46px;text-align:center}
+header:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-100px;top:-230px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 70px rgba(255,255,255,.025);pointer-events:none}
+.brand{position:relative;z-index:1;display:inline-flex;align-items:center;gap:11px;background:#fff;border-radius:12px;padding:7px 12px;margin-bottom:19px;box-shadow:0 5px 18px rgba(0,0,0,.15)}
+.brand img{width:42px;height:42px;object-fit:contain}.brand span{color:#101828;font-size:.84rem;line-height:1.2;font-weight:800;letter-spacing:.04em}
+header small{display:block;letter-spacing:.16em;text-transform:uppercase;color:#f5d34d;font-size:.75rem;font-weight:700}
+header h1{margin:9px 0 8px;font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.14;letter-spacing:-.035em}
+header p{margin:0;color:#e1ebf6}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 14px;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);justify-content:center}
+nav button{flex:none;border:0;background:transparent;color:var(--mut);padding:8px 14px;border-radius:99px;cursor:pointer;font:inherit;font-size:.9rem}
+nav button:hover{background:var(--bg)}
+nav button.on{background:var(--ac);color:#fff;box-shadow:0 3px 10px rgba(21,59,104,.2)}
+main{max-width:1080px;margin:26px auto 48px;padding:0 18px}
+section{display:none;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:clamp(20px,3.5vw,34px);box-shadow:var(--sh);animation:in .3s ease}
+section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h2{margin:0 0 4px;font-size:clamp(1.4rem,2.4vw,1.8rem);letter-spacing:-.025em;color:var(--ac)}
+h3{margin:22px 0 8px;font-size:1.05rem}
+.lead{color:var(--mut);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;border:1px solid var(--bd);border-radius:16px;padding:18px;background:linear-gradient(145deg,#fff,#f7f9fc);color:var(--tx);cursor:pointer;font:inherit;transition:.2s}
+.tile:hover{transform:translateY(-3px);border-color:var(--ac);box-shadow:var(--sh)}
+.tile i{font-style:normal;font-size:1.6rem;display:block}
+.tile b{display:block;margin:6px 0 2px}.tile span{color:var(--mut);font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.stat{border:1px solid var(--bd);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.stat small{color:var(--mut);display:block}.stat b{font-size:1.15rem;color:var(--ac)}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.box{border:1px solid var(--bd);border-radius:14px;padding:14px;background:var(--bg)}
+.box h4{margin:0 0 8px;font-size:.95rem}
+audio,video{width:100%;border-radius:10px}
+canvas{width:100%;height:auto;background:var(--bg);border:1px solid var(--bd);border-radius:12px;display:block}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:14px 0}
+.ctl label{font-size:.92rem}.ctl input{width:100%;accent-color:var(--ac)}
+.ctl b{color:var(--ac)}
+.fig{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:10px}
+.fig img{width:100%;display:block}
+.cmp{position:relative;max-width:640px;border-radius:14px;overflow:hidden;border:1px solid var(--bd);aspect-ratio:4/3;background:#000}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .top{clip-path:inset(0 50% 0 0)}
+.cmp input{position:absolute;inset:auto 12px 10px;width:calc(100% - 24px);accent-color:var(--ac)}
+.tag{position:absolute;top:10px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.6);color:#fff;font-size:.78rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left}th{color:var(--mut);font-weight:600}
+.btn{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;font:inherit;font-weight:600}
+.note{color:var(--mut);font-size:.88rem}
+.prog{height:8px;background:var(--bd);border-radius:9px;overflow:hidden;margin:6px 0 18px}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:13px 16px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);cursor:pointer;font:inherit;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.opt.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,var(--bg))}
+.res{text-align:center;padding:10px 0}.score{font-size:3.4rem;font-weight:800;color:var(--ac);line-height:1.1}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:0 20px 34px;max-width:900px;margin:auto}
+@media(max-width:600px){header{padding:24px 18px 35px}nav{justify-content:flex-start}section{border-radius:16px}main{margin-top:16px;padding:0 12px}}
+</style>
+<style>
+:root{color-scheme:light;--bg:#f5f6f8;--card:#fff;--tx:#141c2b;--mut:#657083;--ac:#102a43;--ac2:#c91f3a;--blue:#1769aa;--gold:#f2c94c;--ok:#18855b;--bad:#c93b4d;--bd:#e3e7ed;--sh:0 20px 60px rgba(15,39,64,.08)}
+body{background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.65}
+header{text-align:left;padding:24px max(22px,calc((100vw - 1180px)/2)) 58px;background:linear-gradient(120deg,#0b2238 0%,#103c60 58%,#12649a 100%)}
+header:before,header:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;pointer-events:none}
+header:before{width:560px;height:560px;right:-165px;top:-365px;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 95px rgba(255,255,255,.025)}
+header:after{width:210px;height:210px;left:-120px;bottom:-160px;box-shadow:0 0 0 26px rgba(255,255,255,.035)}
+.topline,.hero{position:relative;z-index:1;max-width:1180px;margin:auto}.topline{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:52px}
+.brand{display:inline-flex;align-items:center;background:#fff;border-radius:14px;padding:5px 11px;box-shadow:0 8px 24px rgba(0,0,0,.16)}.brand img{display:block;width:152px;height:62px;object-fit:contain}
+.topline small{color:#d3e3f1;letter-spacing:.13em;text-transform:uppercase;font-size:.75rem;font-weight:700}.hero{max-width:1180px}.eyebrow{display:flex;align-items:center;gap:9px;color:#f5d35b;font-size:.78rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase}.eyebrow:before{content:"";width:25px;height:2px;background:#f2c94c}
+header h1{max-width:780px;margin:12px 0;font-size:clamp(2.25rem,5.5vw,4.4rem);line-height:1.04;letter-spacing:-.055em}header p{max-width:650px;margin:0;color:#dce8f3;font-size:1.05rem}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}.hero-link{display:inline-flex;align-items:center;gap:8px;padding:10px 17px;border-radius:10px;background:#f5d35b;color:#152235;text-decoration:none;font-weight:750}.hero-hint{align-self:center;color:#ccdae8;font-size:.84rem}
+nav{justify-content:center;gap:5px;padding:11px 18px;background:rgba(255,255,255,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);box-shadow:0 5px 20px rgba(20,35,50,.04)}nav button{padding:9px 15px;border-radius:9px;font-size:.88rem;font-weight:650}nav button:hover{background:#eff3f7;color:var(--ac)}nav button.on{background:var(--ac);box-shadow:0 4px 12px rgba(16,42,67,.2)}
+main{max-width:1180px;margin:32px auto 64px;padding:0 22px}section{min-height:420px;border-radius:22px;padding:clamp(22px,4vw,42px);box-shadow:var(--sh);animation:enter .28s ease}@keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}h2{color:var(--ac);font-size:clamp(1.55rem,2.8vw,2rem);line-height:1.2;letter-spacing:-.035em}h3{color:var(--ac)}.lead{max-width:820px;margin:8px 0 24px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.tile{position:relative;min-height:156px;border-radius:14px;padding:19px;background:var(--card);transition:border-color .2s,box-shadow .2s}.tile:after{content:"→";position:absolute;right:17px;top:17px;color:#a8b2bf}.tile:hover{transform:translateY(-2px);border-color:#a9bfd3;box-shadow:0 12px 24px rgba(15,39,64,.08)}.tile .tile-index{display:block;color:var(--ac2);font-size:.75rem;font-weight:750;letter-spacing:.08em}.tile b{margin:20px 0 3px;color:var(--ac)}.tile span:not(.tile-index){font-size:.84rem;line-height:1.45}
+.home-intro{display:block;margin:0 0 24px;padding:4px 0 18px;border-bottom:1px solid var(--bd)}.home-intro p{margin:6px 0 0;color:var(--mut)}.home-kicker{color:var(--mut);font-size:.76rem;text-transform:uppercase;font-weight:700;letter-spacing:.1em}
+.audio-concept{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 24px}.concept-card{padding:16px;border:1px solid var(--bd);border-radius:14px;background:linear-gradient(145deg,#fff,#f7f9fc)}.concept-card b{display:block;color:var(--ac);margin-bottom:4px}.concept-card p{margin:0;color:var(--mut);font-size:.88rem}.channel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.channel-card{padding:18px;border:1px solid var(--bd);border-radius:15px;background:#f8fafc}.channel-card h4{margin:0 0 6px;color:var(--ac)}.channel-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.channel-meter{padding:12px 10px;border-radius:12px;background:#fff;border:1px solid var(--bd);text-align:center}.channel-meter b{display:block;color:var(--blue);font-size:.8rem;letter-spacing:.1em}.channel-meter span{display:block;margin:8px auto 0;width:14px;height:14px;border-radius:50%;background:#ccd5df;transition:transform .15s,background .15s,box-shadow .15s}.channel-meter.active span{background:var(--gold);box-shadow:0 0 0 7px rgba(242,201,76,.18);transform:scale(1.12)}.eq-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.eq-control{padding:15px;border:1px solid var(--bd);border-radius:14px;background:#fff}.eq-control label{display:flex;justify-content:space-between;gap:8px;font-weight:700;color:var(--ac);font-size:.88rem}.eq-control output{color:var(--blue);font-variant-numeric:tabular-nums}.eq-control input{width:100%;margin:13px 0 0;accent-color:var(--blue)}.format-note{padding:14px 16px;border-left:3px solid var(--gold);background:#fff9e4;border-radius:0 11px 11px 0;color:#584a1f;font-size:.9rem}
+.audio-toc{position:static;display:flex;flex-wrap:wrap;justify-content:flex-start;gap:8px;margin:8px 0 20px;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}.audio-toc a{padding:7px 11px;border:1px solid var(--bd);border-radius:9px;color:var(--ac);background:var(--card);font-size:.82rem;font-weight:650;text-decoration:none}.audio-toc a:hover{border-color:var(--blue);color:var(--blue)}.audio-block{scroll-margin-top:92px;padding:23px 0;border-top:1px solid var(--bd)}.audio-step{display:flex;align-items:flex-start;gap:12px;margin:0 0 16px}.audio-step>span{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#e7f0f7;color:var(--blue);font-size:.8rem;font-weight:800}.audio-step h3{margin:0 0 3px;font-size:1.12rem}.audio-step p{margin:0;color:var(--mut);font-size:.9rem}.format-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.format-card h4{margin:9px 0}.format-card>p{margin:10px 0 0;color:var(--ac);font-weight:750}.format-card>p small{color:var(--mut);font-weight:500}.format-badge{display:inline-block;padding:3px 8px;border-radius:999px;background:#e6f3eb;color:#197047;font-size:.67rem;font-weight:800;letter-spacing:.08em}.format-badge.lossy{background:#fff0d8;color:#805711}.eq-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.eq-toolbar .note{flex:1;min-width:140px}.btn-secondary{background:#e8edf2;color:var(--ac)}.btn-secondary:hover{background:#d9e1e9}
+.neon-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0 24px}.neon-card{overflow:hidden;margin:0;border:1px solid var(--bd);border-radius:16px;background:var(--card);box-shadow:0 8px 24px rgba(15,39,64,.06)}.neon-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#080a0e}.neon-card figcaption{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:13px 15px}.neon-card figcaption b{color:var(--ac)}.neon-card figcaption span{color:var(--mut);font-size:.82rem;text-align:right}
+.image-page-head{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:22px;align-items:center;padding:24px;border:1px solid var(--bd);border-radius:18px;background:linear-gradient(130deg,#f3f7fb,#fff 68%);margin-bottom:17px}.image-page-head h2{margin:4px 0 7px}.image-page-head .lead{margin:0;max-width:760px}.image-kicker{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ac2)}.image-summary{position:relative;display:flex;align-items:center;gap:13px;overflow:hidden;min-height:94px;padding:15px;border-radius:14px;background:linear-gradient(135deg,#102a43,#1769aa);color:#fff}.image-summary b{font-size:2.4rem;line-height:1;letter-spacing:-.05em}.image-summary span{font-size:.76rem;line-height:1.3;color:#d8e7f5}.image-summary i{position:absolute;right:-7px;bottom:-28px;font-size:5rem;color:rgba(255,255,255,.09);font-style:normal}.image-jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px}.image-jump a{padding:7px 11px;border:1px solid var(--bd);border-radius:9px;background:var(--card);color:var(--ac);font-size:.8rem;font-weight:700;text-decoration:none}.image-jump a:hover{border-color:var(--blue);color:var(--blue)}.image-case{scroll-margin-top:90px;margin:0 0 19px;padding:clamp(17px,2.8vw,27px);border:1px solid var(--bd);border-radius:18px;background:var(--card);box-shadow:0 8px 24px rgba(15,39,64,.045)}.image-case-head{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:13px;align-items:start;margin-bottom:17px}.image-case-number{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#e7f0f7;color:var(--blue);font-size:.8rem;font-weight:850}.image-case-type{font-size:.67rem;font-weight:850;letter-spacing:.11em;color:var(--mut)}.image-case-head h3{margin:2px 0 2px;font-size:1.14rem;color:var(--ac)}.image-case-head p{margin:0;color:var(--mut);font-size:.88rem}.image-tool{padding:5px 9px;border-radius:999px;background:#eef3f7;color:var(--ac);font-size:.72rem;font-weight:750;white-space:nowrap}.image-slider{width:min(100%,940px);max-width:100%;aspect-ratio:4/3;margin:0 auto;border-radius:16px;box-shadow:0 12px 30px rgba(10,27,44,.12)}.image-slider img{object-fit:cover}.image-slider .tag{top:13px;padding:5px 11px;background:rgba(8,20,32,.76);font-size:.72rem;font-weight:750;letter-spacing:.03em}.image-slider input{bottom:12px;height:28px}.drag-hint{display:flex;justify-content:center;align-items:center;gap:8px;margin:10px auto 0;color:var(--mut);font-size:.78rem}.drag-hint span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e7f0f7;color:var(--blue);font-size:1rem;font-weight:800}.image-stats{grid-template-columns:repeat(3,minmax(0,1fr));max-width:940px;margin:15px auto 0}.image-stats.extended{grid-template-columns:repeat(4,minmax(0,1fr))}.image-stats .stat{display:grid;gap:1px}.image-stats .stat b{font-size:1.05rem}.image-stats .stat small:last-child{font-size:.72rem}.image-metric-note{max-width:940px;margin:8px auto 0;color:var(--mut);font-size:.72rem}.vector-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:17px;align-items:center}.vector-explainer{padding:18px;border-radius:14px;background:#f3f7fa}.vector-explainer>b{color:var(--ac)}.vector-explainer p{margin:7px 0 14px;color:var(--mut);font-size:.9rem}.vector-tag{display:flex;gap:6px;flex-wrap:wrap}.vector-tag span{padding:4px 8px;border-radius:999px;background:#fff;border:1px solid var(--bd);color:var(--mut);font-size:.69rem;font-weight:700}.vector-case .fig{padding:14px;border-radius:15px}.vector-case .fig img{max-height:330px;object-fit:contain}
+.stats{gap:12px;margin:18px 0}.stat{border-radius:14px;padding:15px;background:#f8fafc}.stat b,.box h4{color:var(--ac)}.pair{gap:14px}.box{border-radius:15px;padding:17px;background:#f8fafc}canvas{background:#f8fafc;border-radius:14px}.ctl input{accent-color:#1769aa}.cmp{border-radius:15px}.cmp input{accent-color:#f2c94c}td,th{padding:10px 12px}.th,th{font-weight:650}.btn{background:var(--ac);border-radius:10px;font-weight:700;transition:.18s}.btn:hover{background:#1769aa;transform:translateY(-1px)}.btn:disabled{opacity:.6;cursor:wait;transform:none}.prog{background:#e9edf1;margin:8px 0 20px}.prog i{background:linear-gradient(90deg,#1769aa,#c91f3a)}.opt{margin:9px 0;padding:14px 16px;border:1px solid var(--bd);border-radius:12px;background:#f8fafc}.opt:hover:not(:disabled){border-color:#8eaac2;background:#f1f6fa}.opt.ok{background:#eaf6f0}.opt.bad{background:#fff0f1}.score{color:#1769aa}footer{max-width:960px;padding-bottom:36px} :focus-visible{outline:3px solid #eabf2e;outline-offset:3px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.topline{margin-bottom:38px}}
+@media(max-width:600px){header{padding:19px 18px 40px}.topline{align-items:flex-start;margin-bottom:36px}.brand img{width:112px;height:48px}.topline small{max-width:130px;text-align:right;line-height:1.4}nav{justify-content:flex-start;padding-inline:10px}nav button{padding:8px 12px}main{margin-top:18px;padding:0 12px}section{min-height:350px;border-radius:17px;padding:21px}.grid{grid-template-columns:1fr 1fr;gap:9px}.tile{min-height:145px;padding:14px}.tile b{margin-top:18px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}}
+@media(max-width:700px){.audio-concept{grid-template-columns:1fr}.channel-grid{grid-template-columns:1fr}.eq-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.format-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.audio-block{padding:18px 0}.audio-toc{gap:6px}.audio-toc a{font-size:.75rem;padding:7px 9px}.eq-toolbar{align-items:flex-start}.eq-toolbar .note{flex-basis:100%}}
+@media(max-width:700px){.neon-grid{grid-template-columns:1fr}.neon-card figcaption{flex-direction:column}.neon-card figcaption span{text-align:left}}
+@media(max-width:760px){.image-page-head{grid-template-columns:1fr}.image-summary{min-height:72px}.vector-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.image-page-head{padding:18px}.image-case{padding:15px}.image-case-head{grid-template-columns:36px minmax(0,1fr);gap:10px}.image-case-number{width:34px;height:34px}.image-tool{grid-column:2;justify-self:start}.image-slider{aspect-ratio:4/3;border-radius:12px}.image-slider .tag{top:9px;padding:4px 8px;font-size:.64rem}.image-slider input{bottom:7px}.image-stats,.image-stats.extended{grid-template-columns:1fr}.image-jump{gap:6px}.image-jump a{font-size:.72rem;padding:6px 8px}.drag-hint{font-size:.72rem}}
+:root{--blue:#1769aa;--gold:#f2c94c}
+body[data-theme="dark"]{--bg:#101722;--card:#182331;--tx:#e7edf5;--mut:#a9b6c5;--ac:#d8e7f5;--ac2:#ef7082;--blue:#78baf0;--gold:#f2c94c;--ok:#71d5a5;--bad:#ff8d9a;--bd:#2b3949;--sh:0 18px 48px rgba(0,0,0,.28);color-scheme:dark;background:var(--bg)}
+body[data-theme="dark"] nav{background:rgba(18,27,40,.94);border-color:var(--bd)}body[data-theme="dark"] nav button:hover{background:#253448;color:#fff}body[data-theme="dark"] nav button.on{background:#2d6593;color:#fff}
+body[data-theme="dark"] .tile,body[data-theme="dark"] .concept-card{background:linear-gradient(145deg,#1b2837,#182331)}body[data-theme="dark"] .home-intro,body[data-theme="dark"] .box,body[data-theme="dark"] .stat,body[data-theme="dark"] .channel-card{background:#1b2837}body[data-theme="dark"] .home-metric,body[data-theme="dark"] .channel-meter,body[data-theme="dark"] .eq-control{background:#111a26;border-color:var(--bd)}
+body[data-theme="dark"] .format-note{background:#342d1b;border-color:var(--gold);color:#f1dda1}body[data-theme="dark"] .format-badge{background:#203b30;color:#a5ebc1}body[data-theme="dark"] .format-badge.lossy{background:#41341d;color:#f6d68b}body[data-theme="dark"] .btn{background:#2d6593;color:#fff}body[data-theme="dark"] .btn:hover{background:#397caf}body[data-theme="dark"] .btn-secondary{background:#2a3747;color:#e7edf5}body[data-theme="dark"] .btn-secondary:hover{background:#36475b}
+body[data-theme="dark"] .opt{background:#1b2837;border-color:var(--bd);color:var(--tx)}body[data-theme="dark"] .opt.ok{background:#17392d}body[data-theme="dark"] .opt.bad{background:#44252b}body[data-theme="dark"] .prog{background:#293646}body[data-theme="dark"] table th{color:#c0ccda}body[data-theme="dark"] td{border-color:var(--bd)}body[data-theme="dark"] .fig{background:#fff}
+.theme-toggle{position:relative;z-index:2;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:8px 11px;background:rgba(255,255,255,.1);color:#fff;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;white-space:nowrap}.theme-toggle:hover{background:rgba(255,255,255,.18)}.theme-toggle:focus-visible{outline-color:#f2c94c}
+body[data-theme="dark"] .audio-step>span{background:#243b50;color:#92ccf5}body[data-theme="dark"] .audio-toc a{background:#1b2837;border-color:var(--bd);color:#d7e5f3}body[data-theme="dark"] .audio-toc a:hover{border-color:var(--blue);color:#9bd3ff}
+body[data-theme="dark"] .image-page-head{background:linear-gradient(130deg,#1b2837,#182331)}body[data-theme="dark"] .image-case{background:var(--card)}body[data-theme="dark"] .image-case-number,body[data-theme="dark"] .drag-hint span{background:#243b50;color:#92ccf5}body[data-theme="dark"] .image-tool{background:#243244;color:#d8e7f5}body[data-theme="dark"] .image-jump a{background:#1b2837;border-color:var(--bd);color:#d8e7f5}body[data-theme="dark"] .image-jump a:hover{border-color:var(--blue);color:#9bd3ff}body[data-theme="dark"] .vector-explainer{background:#1b2837}body[data-theme="dark"] .vector-tag span{background:#111a26;color:var(--mut);border-color:var(--bd)}body[data-theme="dark"] .image-slider{box-shadow:0 12px 32px rgba(0,0,0,.35)}
+@media(max-width:700px){.topline{flex-wrap:wrap}.topline small{margin-left:auto}.theme-toggle{margin-left:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline"><div class="brand"><img src="midias/logo-uninassau-crop.png" alt="Uninassau"></div><small>Sistemas Multimídia <span aria-hidden="true">·</span> Unidade 2</small><button class="theme-toggle" type="button" id="themeToggle" aria-label="Ativar tema escuro"><span id="themeIcon" aria-hidden="true">◐</span><span id="themeLabel">Tema escuro</span></button></div>
+  <div class="hero"><div class="eyebrow">Projeto acadêmico</div><h1>Áudio digital e sistemas multimídia</h1><p>Apresentação de conceitos e exemplos de edição de imagens, áudio, MIDI e vídeo.</p><div class="hero-actions"><a class="hero-link" href="#conceitos" onclick="go('conceitos');return false">Ver conceitos <span aria-hidden="true">→</span></a><span class="hero-hint">Unidade 2 · Sistemas Multimídia</span></div></div>
+</header>
+<nav id="menu"></nav>
+<main>
+
+<section id="m-inicio">
+  <div class="home-intro"><div class="home-kicker">Sistemas Multimídia · Unidade 2</div><h2>Conteúdos do projeto</h2><p>Explore os módulos e acompanhe exemplos de digitalização, edição e reprodução de diferentes mídias.</p></div>
+  <div class="grid" id="tiles"></div>
+</section>
+
+<section id="m-conceitos">
+  <h2>Conceitos: amostragem e quantização</h2>
+  <p class="lead">O som é uma onda contínua (analógica). Para guardá-lo, medimos a onda várias vezes por segundo (<b>amostragem</b>) e arredondamos cada medida para um número finito de níveis (<b>quantização</b>).</p>
+  <div class="ctl">
+    <label>Amostras por ciclo: <b id="vTx">16</b><input type="range" id="sTx" min="4" max="64" value="16"></label>
+    <label>Profundidade: <b id="vBit">4</b> bits (<b id="vNiv">16</b> níveis)<input type="range" id="sBit" min="1" max="8" value="4"></label>
+  </div>
+  <canvas id="cv" width="860" height="280"></canvas>
+  <p class="note">Linha: sinal analógico. Barras: valores digitais após amostragem e quantização.</p>
+  <div class="stats">
+    <div class="stat"><small>CD de áudio</small><b>44,1 kHz · 16 bits</b></div>
+    <div class="stat"><small>Telefonia</small><b>8 kHz · 8 bits</b></div>
+    <div class="stat"><small>Regra de Nyquist</small><b>taxa ≥ 2 × frequência</b></div>
+  </div>
+</section>
+
+<section id="m-imagens">
+  <div class="image-page-head">
+    <div><span class="image-kicker">Galeria de produção · edição no GIMP</span><h2>Imagens matriciais e vetoriais</h2><p class="lead">Todas as fotografias foram editadas no GIMP. Arraste os comparadores para ver o original e o resultado de cada tratamento; ao final, explore o diagrama vetorial.</p></div>
+    <div class="image-summary"><b>03</b><span>comparações<br>arrastáveis</span><i aria-hidden="true">✦</i></div>
+  </div>
+  <div class="image-jump" aria-label="Atalhos da galeria"><a href="#case-tratamento" onclick="document.getElementById('case-tratamento').scrollIntoView({behavior:'smooth'});return false">01 · Tratamento</a><a href="#case-neon" onclick="document.getElementById('case-neon').scrollIntoView({behavior:'smooth'});return false">02 · Neon</a><a href="#case-vinheta" onclick="document.getElementById('case-vinheta').scrollIntoView({behavior:'smooth'});return false">03 · Vinheta</a><a href="#case-vetorial" onclick="document.getElementById('case-vetorial').scrollIntoView({behavior:'smooth'});return false">04 · Vetorial</a></div>
+
+  <article class="image-case" id="case-tratamento">
+    <div class="image-case-head"><span class="image-case-number">01</span><div><span class="image-case-type">IMAGEM MATRICIAL · TRATAMENTO NO GIMP</span><h3>Tratamento da imagem</h3><p>Compare a fotografia original com a versão tratada no GIMP.</p></div><span class="image-tool">GIMP · original / tratada</span></div>
+    <div class="cmp image-slider" id="cmp">
+      <img src="midias/foto_tratada.jpg" alt="Foto depois do tratamento">
+      <img class="top" id="top" src="midias/foto_original.jpg" alt="Foto original">
+      <span class="tag" style="left:12px">Original</span><span class="tag" style="right:12px">Tratada</span>
+      <input type="range" id="rg" min="0" max="100" value="50" aria-label="Arraste para comparar a foto original e a foto tratada">
+    </div>
+    <div class="drag-hint"><span aria-hidden="true">↔</span>Arraste o controle sobre a imagem para revelar cada versão.</div>
+    <div class="stats image-stats"><div class="stat"><small>Brilho médio</small><b>64,7 → 72,6</b><small>escala de 0 a 255</small></div><div class="stat"><small>Contraste</small><b>52,7 → 58,2</b><small>medida média</small></div><div class="stat"><small>Resolução</small><b>1600 × 1200 px</b><small>imagem matricial</small></div></div>
+  </article>
+
+  <article class="image-case" id="case-neon">
+    <div class="image-case-head"><span class="image-case-number">02</span><div><span class="image-case-type">EDIÇÃO NO GIMP · EFEITO NEON</span><h3>Contornos luminosos</h3><p>Observe como o efeito neon destaca as bordas e transforma as cores da cena.</p></div><span class="image-tool">GIMP</span></div>
+    <div class="cmp image-slider" id="cmp-neon">
+      <img src="midias/foto_neon_gimp.png" alt="Fotografia depois da edição com efeito neon no GIMP">
+      <img class="top" id="top-neon" src="midias/foto_processo_original.jpeg" alt="Fotografia original antes do efeito neon">
+      <span class="tag" style="left:12px">Original</span><span class="tag" style="right:12px">Efeito neon</span>
+      <input type="range" id="rg-neon" min="0" max="100" value="50" aria-label="Arraste para comparar a foto original com a versão com efeito neon">
+    </div>
+    <div class="drag-hint"><span aria-hidden="true">↔</span>Deslize para comparar a fotografia e a edição neon.</div>
+    <div class="stats image-stats extended"><div class="stat"><small>Brilho médio</small><b>69,7 → 56,9</b><small>escala de 0 a 255</small></div><div class="stat"><small>Contraste</small><b>50,6 → 89,9</b><small>desvio da luminância</small></div><div class="stat"><small>Saturação média</small><b>111,6 → 93,9</b><small>escala de 0 a 255</small></div><div class="stat"><small>Resolução</small><b>1600 × 1200 px</b><small>original e editada</small></div></div>
+    <p class="image-metric-note">A edição reduz o brilho médio e aumenta bastante o contraste, destacando as áreas luminosas sobre o fundo escuro.</p>
+  </article>
+
+  <article class="image-case" id="case-vinheta">
+    <div class="image-case-head"><span class="image-case-number">03</span><div><span class="image-case-type">EDIÇÃO NO GIMP · EFEITO VINHETA</span><h3>Foco no centro</h3><p>A vinheta escurece as bordas e direciona o olhar para a área central da imagem.</p></div><span class="image-tool">GIMP</span></div>
+    <div class="cmp image-slider" id="cmp-vinheta">
+      <img src="midias/foto_vinheta_gimp.jpeg" alt="Fotografia depois da edição com vinheta no GIMP">
+      <img class="top" id="top-vinheta" src="midias/foto_vinheta_original.jpeg" alt="Fotografia original antes da vinheta">
+      <span class="tag" style="left:12px">Original</span><span class="tag" style="right:12px">Efeito vinheta</span>
+      <input type="range" id="rg-vinheta" min="0" max="100" value="50" aria-label="Arraste para comparar a foto original com a versão com vinheta">
+    </div>
+    <div class="drag-hint"><span aria-hidden="true">↔</span>Deslize para revelar as bordas escurecidas da edição.</div>
+    <div class="stats image-stats extended"><div class="stat"><small>Luminância nas bordas</small><b>60,8 → 43,8</b><small>faixa externa da imagem</small></div><div class="stat"><small>Luminância no centro</small><b>103,4 → 100,8</b><small>região central</small></div><div class="stat"><small>Brilho médio</small><b>78,3 → 65,6</b><small>escala de 0 a 255</small></div><div class="stat"><small>Resolução</small><b>1280 × 960 px</b><small>original e editada</small></div></div>
+    <p class="image-metric-note">A maior queda de luminosidade ocorre nas bordas, enquanto a região central preserva quase o mesmo brilho, reforçando o foco no centro.</p>
+  </article>
+
+  <article class="image-case vector-case" id="case-vetorial">
+    <div class="image-case-head"><span class="image-case-number">04</span><div><span class="image-case-type">ILUSTRAÇÃO · SVG</span><h3>Diagrama vetorial</h3><p>Um desenho construído com formas que podem ser ampliadas sem perder definição.</p></div><span class="image-tool">Escalável</span></div>
+    <div class="vector-layout"><div class="vector-explainer"><b>O que o diagrama mostra</b><p>A relação entre o sinal analógico contínuo, os pontos de amostragem e os valores digitais quantizados.</p><div class="vector-tag"><span>SVG</span><span>Linhas e formas</span><span>Redimensionável</span></div></div><div class="fig"><img src="midias/diagrama_onda.svg" alt="Diagrama vetorial da onda analógica, amostragem e quantização"></div></div>
+  </article>
+</section>
+
+<section id="m-audio">
+  <h2>Áudio digitalizado</h2>
+  <p class="lead">Siga os blocos para entender canais, tratamento e formatos. Cada comparação tem um objetivo próprio.</p>
+  <div class="audio-toc" role="navigation" aria-label="Atalhos do módulo">
+    <a href="#audio-canais" onclick="document.getElementById('audio-canais').scrollIntoView({behavior:'smooth'});return false">1. Canais</a>
+    <a href="#audio-tratamento" onclick="document.getElementById('audio-tratamento').scrollIntoView({behavior:'smooth'});return false">2. Tratamento</a>
+    <a href="#audio-qualidade" onclick="document.getElementById('audio-qualidade').scrollIntoView({behavior:'smooth'});return false">3. Qualidade</a>
+    <a href="#audio-formatos" onclick="document.getElementById('audio-formatos').scrollIntoView({behavior:'smooth'});return false">4. Formatos</a>
+    <a href="#audio-eq" onclick="document.getElementById('audio-eq').scrollIntoView({behavior:'smooth'});return false">5. Equalizador</a>
+  </div>
+  <div class="audio-block" id="audio-canais">
+    <div class="audio-step"><span>01</span><div><h3>Canais: mono e estéreo</h3><p>Mono tem um canal central. Estéreo tem dois canais independentes: esquerdo (L) e direito (R).</p></div></div>
+    <div class="channel-grid">
+      <div class="channel-card"><h4>Mono · 1 canal</h4><p class="note">O mesmo sinal é reproduzido nos dois lados.</p><div class="channel-pair" data-channel-pair="mono"><div class="channel-meter"><b>L · ESQUERDO</b><span></span></div><div class="channel-meter"><b>R · DIREITO</b><span></span></div></div><button class="btn channel-play" data-mode="mono">▶ Ouvir exemplo mono</button></div>
+      <div class="channel-card"><h4>Estéreo · 2 canais</h4><p class="note">Cada lado recebe um sinal diferente para criar separação espacial.</p><div class="channel-pair" data-channel-pair="stereo"><div class="channel-meter"><b>L · ESQUERDO</b><span></span></div><div class="channel-meter"><b>R · DIREITO</b><span></span></div></div><button class="btn channel-play" data-mode="stereo">▶ Ouvir exemplo estéreo</button></div>
+    </div>
+    <p class="note">Os exemplos são tons curtos sintetizados no navegador; os indicadores mostram quais canais estão ativos.</p>
+  </div>
+  <div class="audio-block" id="audio-tratamento">
+    <div class="audio-step"><span>02</span><div><h3>Tratamento: antes e depois</h3><p>Compare a gravação original com a versão tratada e normalizada.</p></div></div>
+    <div class="pair">
+      <div class="box"><h4>Original · com ruído</h4><audio controls preload="none" src="midias/audio_original.wav" aria-label="Gravação original com ruído"></audio></div>
+      <div class="box"><h4>Tratado · redução de ruído e normalização</h4><audio controls preload="none" src="midias/audio_tratado.wav" aria-label="Gravação tratada e normalizada"></audio></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Piso de ruído</small><b>−63,2 → −74,7 dB</b></div>
+      <div class="stat"><small>Relação sinal/ruído</small><b>32 → 43 dB</b></div>
+      <div class="stat"><small>Pico</small><b>−12,8 → −1,0 dBFS</b></div>
+      <div class="stat"><small>Volume médio</small><b>−35,5 → −24,0 dBFS</b></div>
+    </div>
+  </div>
+  <div class="audio-block" id="audio-qualidade">
+    <div class="audio-step"><span>03</span><div><h3>Qualidade: amostragem e bits</h3><p>Ouça como a redução da taxa de amostragem e da profundidade afeta o áudio.</p></div></div>
+    <div class="pair">
+      <div class="box"><h4>44,1 kHz · 16 bits · 3,51 MB</h4><audio controls preload="none" src="midias/audio_44k.wav" aria-label="Áudio em 44,1 quilohertz e 16 bits"></audio></div>
+      <div class="box"><h4>8 kHz · 8 bits · 0,32 MB</h4><audio controls preload="none" src="midias/audio_8k.wav" aria-label="Áudio em 8 quilohertz e 8 bits"></audio></div>
+    </div>
+    <p class="format-note"><b>Taxa de amostragem</b> registra quantas vezes por segundo o som é medido. <b>Profundidade de bits</b> define quantos níveis representam cada medida. Valores menores reduzem o arquivo, mas também limitam a faixa de frequências e a precisão dinâmica.</p>
+  </div>
+  <div class="audio-block" id="audio-formatos">
+    <div class="audio-step"><span>04</span><div><h3>Formatos: WAV, MP3 e OGG</h3><p>Estas versões do áudio tratado permitem comparar reprodução e tamanho dos arquivos.</p></div></div>
+    <div class="format-grid">
+      <div class="box format-card"><span class="format-badge">SEM PERDAS</span><h4>WAV PCM</h4><audio controls preload="none" src="midias/audio_tratado.wav" aria-label="Áudio tratado em WAV"></audio><p>3,51 MB <small>· referência</small></p></div>
+      <div class="box format-card"><span class="format-badge lossy">COM PERDAS</span><h4>MP3</h4><audio controls preload="none" src="midias/audio_tratadomp3.mp3" aria-label="Áudio tratado em MP3"></audio><p>0,54 MB <small>· cerca de 15% do WAV</small></p></div>
+      <div class="box format-card"><span class="format-badge lossy">COM PERDAS</span><h4>OGG Vorbis</h4><audio controls preload="none" src="midias/audio_tratado_ogg.ogg" aria-label="Áudio tratado em OGG Vorbis"></audio><p>0,44 MB <small>· cerca de 12% do WAV</small></p></div>
+    </div>
+    <p class="format-note"><b>Compressão com perdas</b> reduz o arquivo descartando parte da informação sonora. Por isso, MP3 e OGG ocupam menos espaço que WAV; menor tamanho, por si só, não significa melhor qualidade.</p>
+  </div>
+  <div class="audio-block" id="audio-eq">
+    <div class="audio-step"><span>05</span><div><h3>Equalizador: ajuste as frequências</h3><p>Use o tom de referência para perceber como cada faixa muda o timbre.</p></div></div>
+    <div class="box"><div class="eq-toolbar"><button class="btn" id="bEq">▶ Tocar referência</button><span class="note" id="eqStatus" aria-live="polite">Referência pronta</span><button class="btn btn-secondary" type="button" id="bEqReset">Voltar para 0 dB</button></div>
+      <div class="eq-grid">
+        <div class="eq-control"><label for="eqLow">Graves <output id="vEqLow">0 dB</output></label><small>120 Hz</small><input id="eqLow" type="range" min="-12" max="12" value="0" step="1"></div>
+        <div class="eq-control"><label for="eqMid">Médios <output id="vEqMid">0 dB</output></label><small>700 Hz</small><input id="eqMid" type="range" min="-12" max="12" value="0" step="1"></div>
+        <div class="eq-control"><label for="eqHigh">Agudos <output id="vEqHigh">0 dB</output></label><small>3 kHz</small><input id="eqHigh" type="range" min="-12" max="12" value="0" step="1"></div>
+      </div>
+      <p class="note">Arraste um controle enquanto a referência toca. Valores positivos aumentam a banda; valores negativos a reduzem.</p>
+    </div>
+  </div>
+</section>
+
+<section id="m-midi">
+  <h2>Música MIDI</h2>
+  <p class="lead">MIDI não guarda o som, e sim instruções: qual nota, quando e por quanto tempo. A nova trilha é uma composição original com clima de aventura e fantasia, em flauta, harpa, baixo e percussão leve. O arquivo <b>trilha.mid</b> tem cerca de 2,9 KB, contra 3,5 MB de um áudio digitalizado de duração parecida.</p>
+  <div class="box">
+    <p style="margin:0 0 10px"><button class="btn" id="bMidi">▶ Tocar trilha</button> <span class="note" id="tMidi">0:00 / 0:29</span></p>
+    <canvas id="roll" width="860" height="230"></canvas>
+    <p class="note">Cada barrinha é uma nota: a posição vertical é o tom e o comprimento é a duração. Cores: flauta, harpa, baixo e percussão. Esta versão funciona sem internet.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><small>Andamento</small><b>100 bpm</b></div>
+    <div class="stat"><small>Faixas</small><b>4 instrumentos</b></div>
+    <div class="stat"><small>Notas</small><b>309 eventos</b></div>
+    <div class="stat"><small>Arquivo</small><b>midias/trilha.mid</b></div>
+  </div>
+  <details class="box" style="margin-top:12px"><summary>Versão com instrumentos reais (precisa de internet)</summary>
+    <midi-player src="midias/trilha.mid" sound-font visualizer="#roll2"></midi-player>
+    <midi-visualizer type="piano-roll" id="roll2" src="midias/trilha.mid"></midi-visualizer>
+    <p class="note"><a href="midias/trilha.mid" download>Baixar o arquivo .mid</a></p>
+  </details>
+</section>
+
+<section id="m-video">
+  <h2>Vídeo: tratando o áudio no Audacity</h2>
+  <p class="lead">Gravação de tela feita pelo grupo mostrando o passo a passo do tratamento do áudio.</p>
+  <video controls preload="metadata" src="midias/video_producao.mp4"></video>
+  <div class="stats"><div class="stat"><small>Formato</small><b>MP4 · H.264</b></div><div class="stat"><small>Resolução</small><b>1280 × 720 · 30 fps</b></div><div class="stat"><small>Duração</small><b>2 min</b></div></div>
+</section>
+
+<section id="m-animacao">
+  <h2>Animação: do analógico ao digital</h2>
+  <p class="lead">A onda é percorrida e cada amostra é marcada, como faz o conversor analógico-digital (ADC).</p>
+  <canvas id="an" width="860" height="220"></canvas>
+  <p><button class="btn" id="bAn">Pausar</button></p>
+</section>
+
+<section id="m-quiz">
+  <h2>Quiz</h2>
+  <p class="lead">5 perguntas sorteadas de um banco de 15. No final, você vê seu percentual de acerto.</p>
+  <div id="qbox"></div>
+</section>
+
+</main>
+<footer><strong>Projeto acadêmico · Uninassau</strong><br>Crystian da Paz Silva · Esdras Cavalcante de Albuquerque · Fernando Antonio Tenorio de Oliveira Neto · Ítalo Miguel Braz Goiana · Raphael Guedes Corrêa</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/html-midi-player@1.5.0/dist/midi-player.min.js"></script>
+<script>
+const mods=[["inicio","Início","Visão geral"],["conceitos","Conceitos","Amostragem e quantização"],["imagens","Imagens","Imagem matricial e vetorial"],["audio","Áudio","Canais, tratamento e formatos"],["midi","MIDI","Sequência musical e instrumentos"],["video","Vídeo","Etapas da produção no Audacity"],["animacao","Animação","Representação do sinal"],["quiz","Quiz","Revisão dos conceitos"]];
+const menu=document.getElementById("menu"),tiles=document.getElementById("tiles");
+let quizOn=false;
+function go(id){
+  if(!mods.some(m=>m[0]===id))id="inicio";
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="m-"+id));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.id===id));
+  if(id==="quiz"&&!quizOn)iniciarQuiz();
+  if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+  window.scrollTo(0,0);
+}
+mods.forEach(([id,nome,desc],i)=>{
+  const b=document.createElement("button");b.textContent=nome;b.dataset.id=id;b.onclick=()=>go(id);menu.appendChild(b);
+  if(id!=="inicio"){const t=document.createElement("button");t.className="tile";t.innerHTML="<span class='tile-index'>"+String(i).padStart(2,"0")+"</span><b>"+nome+"</b><span>"+desc+"</span>";t.onclick=()=>go(id);tiles.appendChild(t);}
+});
+addEventListener("hashchange",()=>go(location.hash.slice(1)));
+
+function conectaComparador(rangeId,imagemId){document.getElementById(rangeId).oninput=e=>{document.getElementById(imagemId).style.clipPath="inset(0 "+(100-e.target.value)+"% 0 0)"}};
+conectaComparador("rg","top");conectaComparador("rg-neon","top-neon");conectaComparador("rg-vinheta","top-vinheta");
+
+let channelSource=null,channelTimer=null;
+document.querySelectorAll(".channel-play").forEach(btn=>btn.onclick=async()=>{
+  if(channelSource)return;
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume();
+  const mode=btn.dataset.mode,duration=2.8,channels=mode==="mono"?1:2;
+  const buffer=ac.createBuffer(channels,Math.floor(ac.sampleRate*duration),ac.sampleRate);
+  for(let ch=0;ch<channels;ch++){
+    const data=buffer.getChannelData(ch),freq=mode==="mono"?440:(ch===0?440:660);
+    for(let i=0;i<data.length;i++){
+      const time=i/ac.sampleRate,envelope=Math.min(time/.08,(duration-time)/.3,1);
+      data[i]=Math.sin(2*Math.PI*freq*time)*.24*Math.max(0,envelope);
+    }
+  }
+  const meters=document.querySelectorAll('[data-channel-pair="'+mode+'"] .channel-meter');
+  document.querySelectorAll(".channel-play").forEach(b=>b.disabled=true);
+  meters.forEach(m=>m.classList.add("active"));
+  channelSource=ac.createBufferSource();channelSource.buffer=buffer;channelSource.connect(ac.destination);
+  channelSource.onended=()=>{meters.forEach(m=>m.classList.remove("active"));document.querySelectorAll(".channel-play").forEach(b=>b.disabled=false);channelSource=null;clearTimeout(channelTimer)};
+  channelSource.start();channelTimer=setTimeout(()=>{if(channelSource){try{channelSource.stop()}catch{}}},duration*1000+100);
+});
+
+const eqControls=[["eqLow","vEqLow"],["eqMid","vEqMid"],["eqHigh","vEqHigh"]];
+let eqFilters=null,eqOscillators=[],eqGains=[],eqInput=null,eqPlaying=false;
+function atualizaEQ(){
+  eqControls.forEach(([id,out],i)=>{const control=document.getElementById(id),value=Number(control.value);document.getElementById(out).textContent=(value>0?"+":"")+value+" dB";if(eqFilters)eqFilters[i].gain.value=value});
+}
+eqControls.forEach(([id])=>document.getElementById(id).addEventListener("input",atualizaEQ));
+document.getElementById("bEqReset").onclick=()=>{eqControls.forEach(([id])=>document.getElementById(id).value=0);atualizaEQ()};
+document.getElementById("bEq").onclick=async e=>{
+  const button=e.currentTarget,status=document.getElementById("eqStatus");
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();await ac.resume();
+  if(eqPlaying){eqOscillators.forEach(o=>{try{o.stop();o.disconnect()}catch{}});eqGains.forEach(g=>g.disconnect());eqInput.disconnect();eqFilters.forEach(f=>f.disconnect());eqOscillators=[];eqGains=[];eqFilters=null;eqInput=null;eqPlaying=false;button.textContent="▶ Tocar referência";status.textContent="Referência pausada";return}
+  eqFilters=[ac.createBiquadFilter(),ac.createBiquadFilter(),ac.createBiquadFilter()];
+  eqFilters[0].type="lowshelf";eqFilters[0].frequency.value=120;
+  eqFilters[1].type="peaking";eqFilters[1].frequency.value=700;eqFilters[1].Q.value=.8;
+  eqFilters[2].type="highshelf";eqFilters[2].frequency.value=3000;
+  eqFilters[0].connect(eqFilters[1]);eqFilters[1].connect(eqFilters[2]);eqFilters[2].connect(ac.destination);
+  eqInput=ac.createGain();eqInput.gain.value=.24;eqInput.connect(eqFilters[0]);
+  [110,700,3000].forEach((freq,i)=>{const osc=ac.createOscillator(),gain=ac.createGain();osc.type=i===1?"triangle":"sine";osc.frequency.value=freq;gain.gain.value=[.38,.28,.18][i];osc.connect(gain);gain.connect(eqInput);osc.start();eqOscillators.push(osc);eqGains.push(gain)});
+  eqPlaying=true;atualizaEQ();button.textContent="■ Parar referência";status.textContent="Tocando · ajuste as bandas em tempo real";
+};
+
+const css=v=>getComputedStyle(document.body).getPropertyValue(v);
+const cv=document.getElementById("cv"),cx=cv.getContext("2d"),sTx=document.getElementById("sTx"),sBit=document.getElementById("sBit");
+function desenha(){
+  const n=+sTx.value,bits=+sBit.value,niv=2**bits,W=cv.width,H=cv.height,m=H/2;
+  vTx.textContent=n;vBit.textContent=bits;vNiv.textContent=niv;
+  cx.clearRect(0,0,W,H);cx.strokeStyle=css("--bd");cx.lineWidth=1;cx.beginPath();cx.moveTo(0,m);cx.lineTo(W,m);cx.stroke();
+  const f=x=>Math.sin(2*Math.PI*2*x/W),total=n*2,passo=W/total;
+  cx.fillStyle=css("--ac");cx.globalAlpha=.5;
+  for(let i=0;i<total;i++){
+    const x=i*passo,q=Math.round(((f(x)+1)/2)*(niv-1))/(niv-1)*2-1,y=m-q*(m-16);
+    cx.fillRect(x,Math.min(y,m),Math.max(passo-2,1),Math.abs(y-m));
+  }
+  cx.globalAlpha=1;cx.strokeStyle=css("--ac2");cx.lineWidth=2.5;cx.beginPath();
+  for(let x=0;x<=W;x++){const y=m-f(x)*(m-16);x?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();
+}
+sTx.oninput=sBit.oninput=desenha;desenha();
+matchMedia("(prefers-color-scheme:dark)").onchange=desenha;
+
+const an=document.getElementById("an"),ax=an.getContext("2d");let t=0,rodando=true;
+function anima(){
+  if(rodando)t=(t+1.6)%an.width;
+  ax.clearRect(0,0,an.width,an.height);const m=110;
+  ax.strokeStyle=css("--bd");ax.beginPath();ax.moveTo(0,m);ax.lineTo(an.width,m);ax.stroke();
+  ax.strokeStyle=css("--ac2");ax.lineWidth=2.5;ax.beginPath();
+  for(let x=0;x<=t;x++){const y=m-Math.sin(x/42)*80;x?ax.lineTo(x,y):ax.moveTo(x,y)}ax.stroke();
+  for(let x=0;x<=t;x+=22){const y=m-Math.sin(x/42)*80;ax.fillStyle=css("--ac");ax.globalAlpha=.4;ax.fillRect(x-1.5,Math.min(y,m),3,Math.abs(y-m));ax.globalAlpha=1;ax.beginPath();ax.arc(x,y,4.5,0,7);ax.fill()}
+  requestAnimationFrame(anima);
+}
+anima();
+bAn.onclick=e=>{rodando=!rodando;e.target.textContent=rodando?"Pausar":"Continuar"};
+
+const banco=[
+{p:"O que é amostragem em áudio digital?",o:["Medir o valor da onda em intervalos regulares de tempo","Aumentar o volume do som","Converter o áudio para MIDI","Remover o ruído da gravação"],c:0},
+{p:"A taxa de amostragem de um CD de áudio é:",o:["8 kHz","22,05 kHz","44,1 kHz","192 kHz"],c:2},
+{p:"A profundidade de bits (quantização) define:",o:["A duração do áudio","O número de níveis possíveis para cada amostra","O número de canais","O formato do arquivo"],c:1},
+{p:"Com 8 bits por amostra, quantos níveis de amplitude existem?",o:["8","64","128","256"],c:3},
+{p:"Segundo o teorema de Nyquist, a taxa de amostragem deve ser:",o:["Igual à frequência máxima","Pelo menos o dobro da maior frequência do sinal","A metade da frequência máxima","Independente da frequência"],c:1},
+{p:"Verdadeiro ou falso: WAV sem compressão ocupa mais espaço que MP3.",o:["Verdadeiro","Falso"],c:0},
+{p:"Qual formato usa compressão com perdas?",o:["WAV (PCM)","FLAC","MP3","AIFF"],c:2},
+{p:"Áudio estéreo possui:",o:["1 canal","2 canais","5 canais","Nenhum canal"],c:1},
+{p:"Qual a principal diferença entre MIDI e áudio digitalizado?",o:["MIDI guarda instruções (notas), não o som em si","MIDI guarda a onda sonora completa","MIDI não pode ser tocado","Não há diferença"],c:0},
+{p:"Reduzir a taxa de amostragem de 44,1 kHz para 8 kHz tende a:",o:["Melhorar a qualidade","Perder as frequências agudas e piorar a qualidade","Aumentar o tamanho do arquivo","Não alterar nada"],c:1},
+{p:"Normalização de áudio serve para:",o:["Ajustar o nível de volume do sinal a um valor-alvo","Trocar o formato do arquivo","Remover todo o silêncio","Converter estéreo em mono"],c:0},
+{p:"O que é o ruído em uma gravação?",o:["Parte do sinal sem informação desejada, que atrapalha a escuta","A taxa de amostragem","A profundidade de bits","Um tipo de instrumento"],c:0},
+{p:"Verdadeiro ou falso: um áudio em mono tem dois canais independentes.",o:["Verdadeiro","Falso"],c:1},
+{p:"O conversor ADC (analógico-digital) faz:",o:["Transforma sinal analógico em digital","Transforma digital em analógico","Comprime vídeo","Cria arquivos MIDI"],c:0},
+{p:"Qual profundidade de bits é usada em CDs?",o:["4 bits","8 bits","16 bits","64 bits"],c:2}
+];
+let perg=[],idx=0,acertos=0;
+const qbox=document.getElementById("qbox");
+function iniciarQuiz(){quizOn=true;idx=0;acertos=0;perg=[...banco].sort(()=>Math.random()-.5).slice(0,5);mostra()}
+function mostra(){
+  const q=perg[idx];
+  qbox.innerHTML="<div class='note'>Pergunta "+(idx+1)+" de "+perg.length+"</div><div class='prog'><i style='width:"+(idx/perg.length*100)+"%'></i></div><h3 style='margin-top:0'>"+q.p+"</h3>";
+  q.o.forEach((txt,i)=>{const b=document.createElement("button");b.className="opt";b.textContent=txt;b.onclick=()=>responde(i,b);qbox.appendChild(b)});
+}
+function responde(i,b){
+  const q=perg[idx];
+  qbox.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(k===q.c)x.classList.add("ok")});
+  if(i===q.c)acertos++;else b.classList.add("bad");
+  const nx=document.createElement("button");nx.className="btn";nx.style.marginTop="12px";
+  nx.textContent=idx+1<perg.length?"Próxima":"Ver resultado";
+  nx.onclick=()=>{idx++;idx<perg.length?mostra():fim()};qbox.appendChild(nx);
+}
+function fim(){
+  const pct=Math.round(acertos/perg.length*100);
+  const msg=pct>=80?"Excelente! Você domina o assunto.":pct>=60?"Bom resultado! Revise os módulos para fechar as lacunas.":"Vale rever os módulos e tentar de novo.";
+  qbox.innerHTML="<div class='res'><div class='note'>Você acertou "+acertos+" de "+perg.length+"</div><div class='score'>"+pct+"%</div><p>"+msg+"</p></div>";
+  const b=document.createElement("button");b.className="btn";b.textContent="Refazer com novas perguntas";b.onclick=iniciarQuiz;qbox.appendChild(b);
+}
+
+const MELODIA=[[0, 0.5, 69, 78], [0.5, 0.5, 74, 80], [1, 1, 77, 86], [2, 1, 81, 88], [3, 0.5, 79, 76], [3.5, 0.5, 77, 74], [4, 0.5, 76, 76], [4.5, 0.5, 77, 80], [5, 1, 79, 84], [6, 0.75, 81, 86], [6.75, 0.25, 84, 80], [7, 0.75, 81, 82], [7.75, 0.25, 79, 72], [8, 0.5, 77, 78], [8.5, 0.5, 81, 82], [9, 1, 84, 88], [10, 0.5, 81, 82], [10.5, 0.5, 79, 76], [11, 1, 77, 78], [12, 0.5, 79, 78], [12.5, 0.5, 81, 82], [13, 1, 84, 86], [14, 1, 86, 90], [15, 0.5, 84, 82], [15.5, 0.5, 81, 76], [16, 0.5, 82, 82], [16.5, 0.5, 81, 78], [17, 1, 79, 80], [18, 0.75, 86, 90], [18.75, 0.25, 84, 76], [19, 1, 82, 80], [20, 0.5, 81, 82], [20.5, 0.5, 77, 78], [21, 1, 74, 82], [22, 0.5, 77, 80], [22.5, 0.5, 81, 86], [23, 1, 84, 88], [24, 0.5, 85, 84], [24.5, 0.5, 81, 80], [25, 1, 79, 82], [26, 0.5, 76, 78], [26.5, 0.5, 79, 82], [27, 1, 81, 86], [28, 0.5, 81, 82], [28.5, 0.5, 86, 90], [29, 1, 84, 86], [30, 1, 81, 84], [31, 0.5, 77, 78], [31.5, 0.5, 76, 74], [32, 0.5, 79, 80], [32.5, 0.5, 82, 84], [33, 1, 86, 90], [34, 0.5, 84, 84], [34.5, 0.5, 82, 82], [35, 1, 81, 80], [36, 0.5, 79, 78], [36.5, 0.5, 81, 80], [37, 1, 82, 84], [38, 1, 86, 90], [39, 1, 84, 84], [40, 0.5, 85, 86], [40.5, 0.5, 88, 90], [41, 1, 79, 78], [42, 0.5, 81, 82], [42.5, 0.5, 85, 86], [43, 1, 88, 90], [44, 2, 86, 92], [46, 1, 81, 82], [47, 1, 74, 78]];
+const ARPS={'Dm': [62, 69, 74, 77, 81, 77, 74, 69], 'Bb': [58, 65, 70, 74, 77, 74, 70, 65], 'F': [60, 65, 69, 72, 77, 72, 69, 65], 'C': [60, 67, 72, 76, 79, 76, 72, 67], 'Gm': [55, 62, 67, 70, 74, 70, 67, 62], 'A7': [57, 64, 69, 73, 76, 73, 69, 64]},PROGRESSAO=['Dm', 'Bb', 'F', 'C', 'Gm', 'Dm', 'A7', 'Dm', 'Bb', 'Gm', 'A7', 'Dm'];
+const BAIXO=[38, 34, 41, 36, 43, 38, 33, 38, 34, 43, 33, 38],QUINTAS=[45, 41, 48, 43, 50, 45, 40, 45, 41, 50, 40, 45];
+const NOTAS=[];
+MELODIA.forEach(([st,du,p,v])=>NOTAS.push([0,st,du,p,v]));
+PROGRESSAO.forEach((chord,bar)=>{
+  ARPS[chord].forEach((p,step)=>NOTAS.push([1,bar*4+step*.5,.42,p,step%4===0?62:52]));
+  NOTAS.push([2,bar*4,1.72,BAIXO[bar],92],[2,bar*4+2,1.72,QUINTAS[bar],76]);
+  NOTAS.push([3,bar*4,.22,36,92],[3,bar*4+2,.22,38,77]);
+  for(let step=0;step<8;step++)NOTAS.push([3,bar*4+step*.5,.12,42,step%2===0?39:27]);
+});
+const SPB=0.6,TOTAL=48,CORES=["#c91f3a","#1769aa","#d49b26","#667085"];
+const rl=document.getElementById("roll"),rx=rl.getContext("2d");
+let ac=null,mestre=null,inicio=0,tocando=false;
+const ps=NOTAS.filter(n=>n[0]<3).map(n=>n[3]),pMin=Math.min(...ps)-1,pMax=Math.max(...ps)+1;
+function fmt(s){s=Math.max(0,Math.floor(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function desenhaRoll(beat){
+  const W=rl.width,H=rl.height,dH=24,aH=H-dH;
+  rx.clearRect(0,0,W,H);
+  NOTAS.forEach(([tr,st,du,p,v])=>{
+    rx.fillStyle=CORES[tr];rx.globalAlpha=(beat>=st&&beat<st+du)?1:.55;
+    const x=st/TOTAL*W,w=Math.max(du/TOTAL*W-1,2);
+    if(tr<3)rx.fillRect(x,aH-(p-pMin)/(pMax-pMin)*aH,w,Math.max(aH/(pMax-pMin)-1,3));
+    else rx.fillRect(x,aH+(p===36?2:p===38?9:16),w,5);
+  });
+  rx.globalAlpha=1;
+  if(beat>=0){rx.fillStyle=css("--tx");rx.fillRect(beat/TOTAL*W,0,2,H)}
+}
+desenhaRoll(-1);
+function ruido(){const b=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function nota(tr,t,d,p,v){
+  const g=ac.createGain(),a=v/127,f=440*Math.pow(2,(p-69)/12);g.connect(mestre);
+  if(tr<3){
+    const o=ac.createOscillator();o.type=["sine","triangle","triangle"][tr];o.frequency.value=f;
+    const pico=[.075,.12,.16][tr]*a/.7;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pico,t+.012);
+    if(tr===1)g.gain.setTargetAtTime(.001,t+.055,Math.max(.04,d*.24));else g.gain.linearRampToValueAtTime(0,t+d);
+    if(tr===2){const lp=ac.createBiquadFilter();lp.frequency.value=500;o.connect(lp);lp.connect(g)}else o.connect(g);
+    o.start(t);o.stop(t+d+.02);
+  }else if(p===36){
+    const o=ac.createOscillator();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(40,t+.13);
+    g.gain.setValueAtTime(.5*a,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);o.start(t);o.stop(t+.2);
+  }else{
+    const s=ac.createBufferSource();s.buffer=ruido();const hp=ac.createBiquadFilter();hp.type="highpass";hp.frequency.value=p===38?1200:6500;
+    const dur=p===49?.35:p===38?.14:.05;g.gain.setValueAtTime((p===42?.12:.22)*a,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    s.connect(hp);hp.connect(g);s.start(t);s.stop(t+dur+.02);
+  }
+}
+function parar(){tocando=false;if(mestre){mestre.disconnect();mestre=null}bMidi.textContent="▶ Tocar trilha"}
+function tocar(){
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  mestre=ac.createGain();mestre.gain.value=.9;mestre.connect(ac.destination);
+  inicio=ac.currentTime+.1;tocando=true;bMidi.textContent="■ Parar";
+  NOTAS.forEach(([tr,st,du,p,v])=>nota(tr,inicio+st*SPB,du*SPB,p,v));
+  (function loop(){
+    if(!tocando)return;
+    const s=ac.currentTime-inicio;
+    if(s>TOTAL*SPB+.3){parar();desenhaRoll(-1);tMidi.textContent="0:00 / 0:29";return}
+    desenhaRoll(Math.max(0,s/SPB));tMidi.textContent=fmt(s)+" / 0:29";requestAnimationFrame(loop);
+  })();
+}
+bMidi.onclick=()=>tocando?(parar(),desenhaRoll(-1)):tocar();
+const themeToggle=document.getElementById("themeToggle");
+function aplicarTema(tema,guardar=true){
+  const escuro=tema==="dark";document.body.dataset.theme=escuro?"dark":"light";
+  document.getElementById("themeLabel").textContent=escuro?"Tema claro":"Tema escuro";
+  document.getElementById("themeIcon").textContent=escuro?"☀":"◐";
+  themeToggle.setAttribute("aria-label",escuro?"Ativar tema claro":"Ativar tema escuro");
+  if(guardar){try{localStorage.setItem("uninassau-theme",escuro?"dark":"light")}catch{}}
+  desenha();desenhaRoll(tocando?Math.max(0,(ac.currentTime-inicio)/SPB):-1);
+}
+let temaInicial="light";try{temaInicial=localStorage.getItem("uninassau-theme")||"light"}catch{}
+aplicarTema(temaInicial,false);
+themeToggle.onclick=()=>aplicarTema(document.body.dataset.theme==="dark"?"light":"dark");
+go(location.hash.slice(1)||"inicio");
+</script>
+</body>
+</html>

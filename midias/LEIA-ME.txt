@@ -1,0 +1,16 @@
+Mídias originais do grupo (pasta usada pelo index.html):
+- foto_original.jpg / foto_tratada.jpg   (imagem matricial, antes e depois)
+- foto_processo_original.jpeg            (fotografia original do processo de produção)
+- foto_neon_gimp.png                      (versão da fotografia com efeito neon no GIMP)
+- foto_vinheta_original.jpeg              (fotografia original antes da vinheta)
+- foto_vinheta_gimp.jpeg                  (versão editada com efeito de vinheta no GIMP)
+- diagrama_onda.svg                      (imagem vetorial)
+- audio_original.wav / audio_tratado.wav (áudio, antes e depois)
+- audio_44k.wav / audio_8k.wav           (comparação de taxa e bits)
+- audio_tratadomp3.mp3                   (áudio tratado em MP3, com perdas)
+- audio_tratado_ogg.ogg                  (áudio tratado em OGG Vorbis, com perdas)
+- video_producao.mp4                     (vídeo)
+- trilha.mid                             (música MIDI original, tema de aventura/fantasia)
+
+O index.html também gera exemplos sonoros de mono/estéreo e um tom de referência
+para explorar o equalizador. Esses exemplos são sintetizados localmente pelo navegador.

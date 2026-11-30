@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama de áudio digital</title>
+  <desc id="desc">Onda sonora analógica contínua, pontos de amostragem e representação digital quantizada.</desc>
+  <defs>
+    <linearGradient id="analog" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="5" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker>
+  </defs>
+  <rect width="1200" height="760" rx="26" fill="#f8fafc"/>
+  <text x="600" y="66" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#0f172a">Como o áudio vira digital</text>
+  <text x="600" y="98" text-anchor="middle" font-family="Arial,sans-serif" font-size="17" fill="#64748b">A onda sonora é amostrada em intervalos regulares e convertida em valores digitais</text>
+  <rect x="76" y="130" width="1048" height="264" rx="16" fill="#fff" stroke="#e2e8f0"/>
+  <rect x="76" y="421" width="1048" height="264" rx="16" fill="#fff" stroke="#e2e8f0"/>
+  <text x="104" y="164" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#1e293b">1. Amostragem</text>
+  <text x="104" y="455" font-family="Arial,sans-serif" font-size="19" font-weight="700" fill="#1e293b">2. Quantização e codificação</text>
+  <!-- upper grid and axis -->
+  <g stroke="#e2e8f0" stroke-width="1.2"><path d="M150 205H1060 M150 250H1060 M150 295H1060 M150 340H1060"/><path d="M240 190V365 M330 190V365 M420 190V365 M510 190V365 M600 190V365 M690 190V365 M780 190V365 M870 190V365 M960 190V365"/></g>
+  <path d="M145 295H1070" stroke="#94a3b8" stroke-width="1.8"/>
+  <path d="M150 295 C205 295 225 216 285 216 S365 365 420 365 S500 216 555 216 S635 365 690 365 S770 216 825 216 S905 365 960 365 S1040 216 1080 216" fill="none" stroke="url(#analog)" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- sample stems and dots -->
+  <g stroke="#f97316" stroke-width="2" stroke-dasharray="4 5" fill="#f97316">
+    <path d="M195 295V273"/><path d="M285 295V216"/><path d="M375 295V344"/><path d="M465 295V323"/><path d="M555 295V216"/><path d="M645 295V344"/><path d="M735 295V323"/><path d="M825 295V216"/><path d="M915 295V344"/><path d="M1005 295V323"/>
+    <circle cx="195" cy="273" r="5"/><circle cx="285" cy="216" r="5"/><circle cx="375" cy="344" r="5"/><circle cx="465" cy="323" r="5"/><circle cx="555" cy="216" r="5"/><circle cx="645" cy="344" r="5"/><circle cx="735" cy="323" r="5"/><circle cx="825" cy="216" r="5"/><circle cx="915" cy="344" r="5"/><circle cx="1005" cy="323" r="5"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="14" fill="#64748b"><text x="1055" y="316">tempo</text><text x="96" y="300" transform="rotate(-90 96 300)">amplitude</text></g>
+  <g font-family="Arial,sans-serif" font-size="15"><line x1="762" y1="170" x2="796" y2="170" stroke="#2563eb" stroke-width="4"/><text x="804" y="175" fill="#475569">onda analógica</text><circle cx="950" cy="170" r="5" fill="#f97316"/><text x="962" y="175" fill="#475569">amostras</text></g>
+  <!-- lower graph -->
+  <g stroke="#e2e8f0" stroke-width="1.2"><path d="M150 496H1060 M150 541H1060 M150 586H1060 M150 631H1060"/><path d="M240 481V656 M330 481V656 M420 481V656 M510 481V656 M600 481V656 M690 481V656 M780 481V656 M870 481V656 M960 481V656"/></g>
+  <path d="M145 586H1070" stroke="#94a3b8" stroke-width="1.8"/>
+  <!-- quantized levels and digital sample-and-hold -->
+  <g stroke="#cbd5e1" stroke-width="1" stroke-dasharray="3 5"><path d="M150 496H1060"/><path d="M150 541H1060"/><path d="M150 631H1060"/><path d="M150 656H1060"/></g>
+  <path d="M150 586 H195 V541 H285 V496 H375 V631 H465 V631 H555 V496 H645 V631 H735 V631 H825 V496 H915 V631 H1005 V631 H1060" fill="none" stroke="#10b981" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <g fill="#0f766e"><circle cx="195" cy="541" r="5"/><circle cx="285" cy="496" r="5"/><circle cx="375" cy="631" r="5"/><circle cx="465" cy="631" r="5"/><circle cx="555" cy="496" r="5"/><circle cx="645" cy="631" r="5"/><circle cx="735" cy="631" r="5"/><circle cx="825" cy="496" r="5"/><circle cx="915" cy="631" r="5"/><circle cx="1005" cy="631" r="5"/></g>
+  <g font-family="Arial,sans-serif" font-size="14" fill="#64748b"><text x="1055" y="607">tempo</text><text x="96" y="600" transform="rotate(-90 96 600)">nível</text></g>
+  <g font-family="Arial,sans-serif" font-size="14" fill="#475569"><text x="170" y="670">010</text><text x="260" y="670">111</text><text x="350" y="670">001</text><text x="440" y="670">001</text><text x="530" y="670">111</text><text x="620" y="670">001</text><text x="710" y="670">001</text><text x="800" y="670">111</text><text x="890" y="670">001</text><text x="980" y="670">001</text></g>
+  <text x="600" y="727" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" fill="#64748b">Cada amostra recebe um valor discreto, armazenado em bits.</text>
+</svg>
